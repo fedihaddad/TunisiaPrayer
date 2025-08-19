@@ -54,7 +54,7 @@ export class MemStorage implements IStorage {
     let closestLocation: Location | undefined;
     let minDistance = Infinity;
 
-    for (const location of this.locations.values()) {
+    for (const location of Array.from(this.locations.values())) {
       const distance = this.calculateDistance(latitude, longitude, location.latitude, location.longitude);
       if (distance < minDistance && distance < 100) { // Within 100km
         minDistance = distance;

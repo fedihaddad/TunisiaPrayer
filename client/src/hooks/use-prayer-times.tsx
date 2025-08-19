@@ -8,17 +8,16 @@ interface PrayerTimesResponse {
 }
 
 export function usePrayerTimes(lat?: number, lng?: number, city?: string) {
-  const queryParams = new URLSearchParams();
+  const queryKey = ['/api/prayer-times'];
   
   if (lat && lng) {
-    queryParams.append('lat', lat.toString());
-    queryParams.append('lng', lng.toString());
+    queryKey.push(`lat=${lat}&lng=${lng}`);
   } else if (city) {
-    queryParams.append('city', city);
+    queryKey.push(`city=${city}`);
   }
 
   return useQuery<PrayerTimesResponse>({
-    queryKey: ['/api/prayer-times', queryParams.toString()],
+    queryKey: queryKey,
     enabled: !!(lat && lng) || !!city,
   });
 }
