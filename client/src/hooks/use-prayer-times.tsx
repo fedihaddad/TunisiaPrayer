@@ -8,16 +8,8 @@ interface PrayerTimesResponse {
 }
 
 export function usePrayerTimes(lat?: number, lng?: number, city?: string) {
-  const queryKey = ['/api/prayer-times'];
-  
-  if (lat && lng) {
-    queryKey.push(`lat=${lat}&lng=${lng}`);
-  } else if (city) {
-    queryKey.push(`city=${city}`);
-  }
-
   return useQuery<PrayerTimesResponse>({
-    queryKey: queryKey,
+    queryKey: ['/api/prayer-times', { lat, lng, city }],
     enabled: !!(lat && lng) || !!city,
   });
 }
